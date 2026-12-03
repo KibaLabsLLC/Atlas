@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Atlas
+GenericName=App Store
+Comment=Discover and install Flatpak applications
+Exec=atlas
+Icon=io.github.kibalabsllc.Atlas
+Terminal=false
+Type=Application
+Categories=System;PackageManager;GTK;
+Keywords=flatpak;apps;store;install;flathub;
+StartupNotify=true
+StartupWMClass=io.github.kibalabsllc.Atlas

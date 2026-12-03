@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.kibalabsllc.Atlas</id>
+  <name>Atlas</name>
+  <summary>A modern Flatpak app store for Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.kibalabsllc">
+    <name>Kiba Labs</name>
+  </developer>
+  <description>
+    <p>
+      Atlas is a simple, modern application store for Flatpak. Browse a curated
+      catalogue of desktop applications, read details from Flathub and install,
+      update or remove software with the Flatpak command line.
+    </p>
+    <p>
+      Applications are installed from Flathub in the sandbox that Flatpak
+      provides. Updates are listed for the applications already on your device,
+      and can be installed one at a time or all at once.
+    </p>
+    <ul>
+      <li>Curated catalogue across graphics, media, developer tools, productivity, internet, utilities and games</li>
+      <li>Real Flatpak installation, update and removal with live progress</li>
+      <li>Application descriptions, screenshots and release notes from Flathub</li>
+      <li>Installed applications, permission details and one-click launch</li>
+      <li>Clean light GTK 4 interface built with libadwaita</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.kibalabsllc.Atlas.desktop</launchable>
+  <url type="homepage">https://github.com/KibaLabsLLC/Atlas</url>
+  <url type="bugtracker">https://github.com/KibaLabsLLC/Atlas/issues</url>
+  <url type="vcs-browser">https://github.com/KibaLabsLLC/Atlas</url>
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+  <provides>
+    <binary>atlas</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-03">
+      <description>
+        <p>First release of Atlas.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

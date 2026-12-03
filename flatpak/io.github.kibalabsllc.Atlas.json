@@ -1,0 +1,36 @@
+{
+  "app-id": "io.github.kibalabsllc.Atlas",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "48",
+  "sdk": "org.gnome.Sdk",
+  "command": "atlas",
+  "finish-args": [
+    "--share=network",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--talk-name=org.freedesktop.Flatpak",
+    "--filesystem=~/.local/share/flatpak:ro",
+    "--filesystem=/var/lib/flatpak:ro"
+  ],
+  "modules": [
+    {
+      "name": "atlas",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 bin/atlas /app/bin/atlas",
+        "mkdir -p /app/share/atlas",
+        "cp -r atlas /app/share/atlas/atlas",
+        "install -Dm644 data/io.github.kibalabsllc.Atlas.desktop /app/share/applications/io.github.kibalabsllc.Atlas.desktop",
+        "install -Dm644 data/io.github.kibalabsllc.Atlas.metainfo.xml /app/share/metainfo/io.github.kibalabsllc.Atlas.metainfo.xml",
+        "install -Dm644 data/icons/hicolor/scalable/apps/io.github.kibalabsllc.Atlas.svg /app/share/icons/hicolor/scalable/apps/io.github.kibalabsllc.Atlas.svg"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ]
+}

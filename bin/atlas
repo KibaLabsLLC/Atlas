@@ -1,0 +1,8 @@
+#!/usr/bin/python3 -s
+import sys
+
+sys.path.insert(0, "/app/share/atlas")
+
+from atlas.main import main
+
+raise SystemExit(main())
