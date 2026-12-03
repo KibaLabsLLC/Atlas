@@ -222,7 +222,7 @@ class OperationDialog(Adw.Dialog):
             return False
         self.progress.set_fraction(0)
         self.title_label.set_text(f"Could not {self.infinitive} {self.subject}" if self.subject else "Something went wrong")
-        self.status_label.set_text("Flatpak reported an error.")
+        self.status_label.set_text("The operation did not complete.")
         message = error or self._last_error()
         self.error_label.set_text(message or "The operation did not complete.")
         self.error_label.set_visible(True)

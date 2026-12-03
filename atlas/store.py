@@ -173,7 +173,9 @@ class Flatpak:
         timeout: float = 30.0,
     ) -> subprocess.CompletedProcess[str]:
         if not self._prefix:
-            return subprocess.CompletedProcess(arguments, 127, "", "Flatpak is not installed.")
+            return subprocess.CompletedProcess(
+                arguments, 127, "", "The app service is not available on this device."
+            )
         try:
             return subprocess.run(
                 self.command(arguments),
@@ -198,7 +200,7 @@ class Flatpak:
                 available=False,
                 version="",
                 sandboxed=self.sandboxed,
-                error="Flatpak was not found on this system.",
+                error="The app service is not available on this device.",
             )
             return self._status
         version = self._run(["--version"], timeout=10)
@@ -207,7 +209,7 @@ class Flatpak:
                 available=False,
                 version="",
                 sandboxed=self.sandboxed,
-                error=(version.stderr or "Flatpak could not be started.").strip(),
+                error=(version.stderr or "The app service could not be started.").strip(),
             )
             return self._status
         self._status = FlatpakStatus(
@@ -325,7 +327,7 @@ class Flatpak:
 
     def run_app(self, app_id: str) -> None:
         if not self.available:
-            raise FlatpakError("Flatpak was not found on this system.")
+            raise FlatpakError("The app service is not available on this device.")
         try:
             subprocess.Popen(
                 self.command(["run", app_id]),

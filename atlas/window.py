@@ -104,7 +104,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         name = Gtk.Label(label="Atlas")
         name.set_xalign(0)
         name.add_css_class("brand-name")
-        tag = Gtk.Label(label="Flatpak store")
+        tag = Gtk.Label(label="App store")
         tag.set_xalign(0)
         tag.add_css_class("brand-tag")
         text_box.append(name)
@@ -240,7 +240,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         self.storage_meter.add_css_class("storage-meter")
         card.append(self.storage_meter)
 
-        self.flatpak_label = Gtk.Label(label="Checking Flatpak")
+        self.flatpak_label = Gtk.Label(label="Checking the store")
         self.flatpak_label.set_xalign(0)
         self.flatpak_label.add_css_class("sidebar-meta")
         card.append(self.flatpak_label)
@@ -252,7 +252,7 @@ class AtlasWindow(Adw.ApplicationWindow):
 
         sidebar.append(card)
 
-        footer = Gtk.Label(label="Installs use the Flatpak CLI")
+        footer = Gtk.Label(label="One click to install, update or remove")
         footer.set_xalign(0)
         footer.add_css_class("sidebar-foot")
         footer.set_margin_start(14)
@@ -343,20 +343,18 @@ class AtlasWindow(Adw.ApplicationWindow):
         self._update_header()
         self._update_sidebar_footer()
         self._render()
-        self.toast(f"Could not read Flatpak state: {error}")
+        self.toast(f"Could not refresh the store: {error}")
 
     def _update_sidebar_footer(self) -> None:
         if self.status.available:
-            self.flatpak_label.set_text(self.status.version or "Flatpak ready")
+            self.flatpak_label.set_text("Store ready")
             if self.status.flathub_installation:
-                self.flathub_label.set_text(
-                    f"Flathub connected ({self.status.flathub_installation})"
-                )
+                self.flathub_label.set_text("Catalogue connected")
             else:
-                self.flathub_label.set_text("Flathub is not configured")
+                self.flathub_label.set_text("Catalogue not connected")
         else:
-            self.flatpak_label.set_text("Flatpak is not available")
-            self.flathub_label.set_text(self.status.error or "Install Flatpak first")
+            self.flatpak_label.set_text("Store not connected")
+            self.flathub_label.set_text("Try again in a moment")
 
     def _update_header(self) -> None:
         count = len(self.updates)
@@ -586,11 +584,11 @@ class AtlasWindow(Adw.ApplicationWindow):
             return CatalogApp(
                 app_id=record.app_id,
                 name=record.name,
-                summary="Installed Flatpak application",
-                developer=record.origin or "Flatpak",
+                summary="Installed application",
+                developer=record.origin or "Installed app",
                 category="utilities",
             )
-        return CatalogApp(app_id, app_id, "Flatpak application", "Flathub", "utilities")
+        return CatalogApp(app_id, app_id, "Application", "Flathub", "utilities")
 
     def _category_chips(self, active: str, include_games: bool = True) -> Gtk.FlowBox:
         flow = Gtk.FlowBox()
@@ -634,11 +632,11 @@ class AtlasWindow(Adw.ApplicationWindow):
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
         texts.set_hexpand(True)
         if not self.status.available:
-            title = Gtk.Label(label="Flatpak is not available")
+            title = Gtk.Label(label="The store is not ready")
             title.set_xalign(0)
             title.add_css_class("notice-title")
             body = Gtk.Label(
-                label="Install Flatpak to browse, install and update applications from Atlas."
+                label="Atlas cannot reach the app service on this device. Try again, or contact support if this keeps happening."
             )
             body.set_xalign(0)
             body.set_wrap(True)
@@ -646,8 +644,8 @@ class AtlasWindow(Adw.ApplicationWindow):
             texts.append(title)
             texts.append(body)
             card.append(texts)
-            link = pill_button("Install Flatpak", "web-browser-symbolic", "tonal")
-            link.connect("clicked", lambda *_args: self.open_uri("https://flatpak.org/setup/"))
+            link = pill_button("Try again", "view-refresh-symbolic", "tonal")
+            link.connect("clicked", lambda *_args: self.refresh_state())
             card.append(link)
             return card
         title = Gtk.Label(label="Flathub is not configured")
@@ -704,10 +702,6 @@ class AtlasWindow(Adw.ApplicationWindow):
         dot.add_css_class("hero-dot")
         meta.append(dot)
         meta.append(Gtk.Label(label="Flathub"))
-        dot_two = Gtk.Label(label="•")
-        dot_two.add_css_class("hero-dot")
-        meta.append(dot_two)
-        meta.append(Gtk.Label(label="Flatpak"))
         copy.append(meta)
 
         actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
@@ -723,7 +717,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             install_button.connect("clicked", lambda *_args: self.confirm_install(app.app_id))
             if not self.status.available:
                 install_button.set_sensitive(False)
-                install_button.set_tooltip_text("Flatpak is not available")
+                install_button.set_tooltip_text("The store is not ready")
             actions.append(install_button)
         details = pill_button("Details", style="hero-ghost")
         details.connect("clicked", lambda *_args: self.open_detail(app.app_id))
@@ -848,7 +842,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         page.append(
             self._page_header(
                 "Apps",
-                "Curated Flatpak applications from Flathub.",
+                "Curated applications from the Flathub catalogue.",
                 self._count_pill(
                     f"{len(apps)} {'app' if len(apps) == 1 else 'apps'}"
                 ),
@@ -951,7 +945,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         page.append(
             self._page_header(
                 "Installed",
-                "Flatpak applications installed on this device.",
+                "Applications installed on this device.",
                 self._count_pill(
                     f"{len(self.installed)} {'app' if len(self.installed) == 1 else 'apps'}"
                 ),
@@ -968,7 +962,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             page.append(
                 self._empty_state(
                     "No applications installed",
-                    "Browse the catalogue and install your first Flatpak application.",
+                    "Browse the catalogue and install your first app.",
                     browse,
                 )
             )
@@ -1108,7 +1102,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             install_button = pill_button("Install", "folder-download-symbolic", "primary")
             install_button.set_sensitive(can_install)
             if not can_install:
-                install_button.set_tooltip_text("Flatpak is not available")
+                install_button.set_tooltip_text("The store is not ready")
             install_button.connect("clicked", lambda *_args: self.confirm_install(app_id))
             actions.append(install_button)
         header.append(actions)
@@ -1189,7 +1183,6 @@ class AtlasWindow(Adw.ApplicationWindow):
             ("Version", version_value),
             ("Source", installed.origin if installed is not None else "Flathub"),
             ("Application ID", app_id),
-            ("Runtime branch", installed.branch if installed is not None else ""),
             ("License", meta.license if meta is not None else ""),
         ]
         for label, value in detail_rows:
@@ -1209,30 +1202,6 @@ class AtlasWindow(Adw.ApplicationWindow):
             details.append(row)
         side.append(details)
 
-        command_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        command_panel.add_css_class("panel")
-        command_title = Gtk.Label(label="Install command")
-        command_title.set_xalign(0)
-        command_title.add_css_class("panel-title")
-        command_panel.append(command_title)
-        command_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        command_label = Gtk.Label(label=f"flatpak install flathub {app_id}")
-        command_label.set_xalign(0)
-        command_label.set_wrap(True)
-        command_label.set_hexpand(True)
-        command_label.set_selectable(True)
-        command_label.add_css_class("command-text")
-        command_row.append(command_label)
-        copy_button = icon_button("edit-copy-symbolic", "Copy command")
-        copy_button.connect("clicked", lambda *_args: self.copy_command(app_id))
-        command_row.append(copy_button)
-        command_panel.append(command_row)
-        command_note = Gtk.Label(label="Or use the Install button above.")
-        command_note.set_xalign(0)
-        command_note.add_css_class("panel-note")
-        command_panel.append(command_note)
-        side.append(command_panel)
-
         if installed is not None:
             permissions = self.permissions.get(app_id)
             if permissions is None and app_id not in self.permission_loading:
@@ -1249,13 +1218,6 @@ class AtlasWindow(Adw.ApplicationWindow):
                 permission_text.set_wrap(True)
                 permission_text.add_css_class("permission-text")
                 permissions_panel.append(permission_text)
-                permissions_note = Gtk.Label(
-                    label="Permissions can be changed with Flatseal."
-                )
-                permissions_note.set_xalign(0)
-                permissions_note.set_wrap(True)
-                permissions_note.add_css_class("panel-note")
-                permissions_panel.append(permissions_note)
                 side.append(permissions_panel)
 
         flathub_button = pill_button("View on Flathub", "web-browser-symbolic", "tonal")
@@ -1339,7 +1301,7 @@ class AtlasWindow(Adw.ApplicationWindow):
     def confirm_install(self, app_id: str) -> None:
         app = self.app_info(app_id)
         if not self.status.available:
-            self.toast("Flatpak is not available on this system.")
+            self.toast("The store is not ready yet.")
             return
         if self.status.flathub_installation is None:
             self.confirm_flathub()
@@ -1351,7 +1313,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         dialog = Adw.MessageDialog.new(
             self,
             f"Install {app.name}?",
-            f"{app_id} will be downloaded from Flathub and installed for {scope}.\n\nFlatpak applications run in a sandbox and can be removed at any time.",
+            f"{app.name} will be downloaded from Flathub and installed for {scope}.\n\nApps stay separate from your files and can be removed at any time.",
         )
         dialog.add_response("cancel", "Cancel")
         dialog.add_response("install", "Install")
@@ -1388,12 +1350,12 @@ class AtlasWindow(Adw.ApplicationWindow):
 
     def confirm_flathub(self) -> None:
         if not self.status.available:
-            self.toast("Install Flatpak before adding Flathub.")
+            self.toast("The store is not ready yet.")
             return
         dialog = Adw.MessageDialog.new(
             self,
             "Add Flathub?",
-            "Flathub is the main repository for Flatpak applications. Atlas will add it for your user account.",
+            "Flathub is the catalogue Atlas uses for apps. Atlas will connect it for your account.",
         )
         dialog.add_response("cancel", "Cancel")
         dialog.add_response("add", "Add Flathub")
@@ -1413,7 +1375,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             self.toast("Another installation is already running.")
             return
         if not self.status.available and action != "update-all":
-            self.toast("Flatpak is not available on this system.")
+            self.toast("The store is not ready yet.")
             return
         record = self.installed_by_id.get(app_id) if app_id else None
         subject = self.app_info(app_id).name if app_id else "all apps"
@@ -1477,11 +1439,6 @@ class AtlasWindow(Adw.ApplicationWindow):
         except FlatpakError as error:
             self.show_error("Could not open the application", str(error))
 
-    def copy_command(self, app_id: str) -> None:
-        clipboard = self.get_clipboard()
-        clipboard.set(f"flatpak install flathub {app_id}")
-        self.toast("Command copied")
-
     def open_uri(self, uri: str) -> None:
         Gio.AppInfo.launch_default_for_uri(uri, None)
 
@@ -1497,7 +1454,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             application_icon=APP_ID,
             developer_name="Atlas",
             version=__version__,
-            comments="A Flatpak app store for the Linux desktop. Atlas installs, updates and removes applications with the Flatpak CLI and reads details from Flathub.",
+            comments="The app store for KibaOS. Atlas installs, updates and removes applications and reads details from Flathub.",
             website="https://github.com/KibaLabsLLC/Atlas",
             license_type=Gtk.License.GPL_3_0,
         )

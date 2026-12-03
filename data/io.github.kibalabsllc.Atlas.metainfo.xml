@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.kibalabsllc.Atlas</id>
   <name>Atlas</name>
-  <summary>A modern Flatpak app store for Linux</summary>
+  <summary>A simple, modern app store for KibaOS</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <developer id="io.github.kibalabsllc">
@@ -10,19 +10,19 @@
   </developer>
   <description>
     <p>
-      Atlas is a simple, modern application store for Flatpak. Browse a curated
-      catalogue of desktop applications, read details from Flathub and install,
-      update or remove software with the Flatpak command line.
+      Atlas is the app store for KibaOS. Browse a curated catalogue of
+      applications, read details and screenshots, and install, update or
+      remove software in a few clicks.
     </p>
     <p>
-      Applications are installed from Flathub in the sandbox that Flatpak
-      provides. Updates are listed for the applications already on your device,
-      and can be installed one at a time or all at once.
+      Applications are installed for your account and run separately from the
+      rest of the system. Updates are listed for the apps already on your
+      device, and can be installed one at a time or all at once.
     </p>
     <ul>
       <li>Curated catalogue across graphics, media, developer tools, productivity, internet, utilities and games</li>
-      <li>Real Flatpak installation, update and removal with live progress</li>
-      <li>Application descriptions, screenshots and release notes from Flathub</li>
+      <li>Real installation, update and removal with live progress</li>
+      <li>Application descriptions, screenshots and release notes</li>
       <li>Installed applications, permission details and one-click launch</li>
       <li>Clean light GTK 4 interface built with libadwaita</li>
     </ul>

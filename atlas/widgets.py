@@ -41,10 +41,10 @@ class AppCard(Gtk.Overlay):
         super().__init__()
         self.set_size_request(224, -1)
 
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 
         top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        top.append(IconTile(icons, app.app_id, 54))
+        top.append(IconTile(icons, app.app_id, 50))
         spacer = Gtk.Box()
         spacer.set_hexpand(True)
         top.append(spacer)

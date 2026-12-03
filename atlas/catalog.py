@@ -224,7 +224,7 @@ CATALOG = (
     CatalogApp(
         "com.github.tchx84.Flatseal",
         "Flatseal",
-        "Review and change Flatpak permissions",
+        "Review and change app permissions",
         "Martin Abente Lahaye",
         "utilities",
         pick=True,
@@ -239,14 +239,14 @@ CATALOG = (
     CatalogApp(
         "io.github.flattool.Warehouse",
         "Warehouse",
-        "Manage installed Flatpak applications",
+        "Manage installed applications",
         "Flattool",
         "utilities",
     ),
     CatalogApp(
         "com.usebottles.bottles",
         "Bottles",
-        "Run Windows applications on Linux",
+        "Run Windows applications",
         "Bottles",
         "utilities",
     ),

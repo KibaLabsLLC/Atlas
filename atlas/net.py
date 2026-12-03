@@ -4,7 +4,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-USER_AGENT = "Atlas/1.0 (Flatpak store for Linux)"
+USER_AGENT = "Atlas/1.0 (app store for KibaOS)"
 
 
 def cache_dir(name: str) -> Path:
