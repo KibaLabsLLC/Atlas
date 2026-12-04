@@ -327,6 +327,6 @@ def search_catalog(query: str, installed_ids: set[str]) -> list[CatalogApp]:
     known = {app.app_id for app in CATALOG}
     missing = sorted(installed_ids - known)
     return matches + [
-        CatalogApp(app_id, app_id, "Installed application", "Flathub", "utilities")
+        CatalogApp(app_id, app_id, "Installed application", "App store", "utilities")
         for app_id in missing
     ]

@@ -19,7 +19,7 @@ VERBS = {
     "update": ("Updating", "updated", "update"),
     "update-all": ("Updating", "updated", "update"),
     "remove": ("Removing", "removed", "remove"),
-    "flathub": ("Adding Flathub", "added", "add"),
+    "flathub": ("Connecting the app catalogue", "connected", "connect"),
 }
 
 PROGRESS_WORDS = {
@@ -27,7 +27,7 @@ PROGRESS_WORDS = {
     "update": "Updating",
     "update-all": "Updating",
     "remove": "Removing",
-    "flathub": "Setting up Flathub",
+    "flathub": "Setting up the app catalogue",
 }
 
 
@@ -161,7 +161,7 @@ class OperationDialog(Adw.Dialog):
     def _title(self, done: bool) -> str:
         subject = self.subject
         if self.action == "flathub":
-            return "Flathub added" if done else "Adding Flathub"
+            return "App catalogue connected" if done else "Connecting the app catalogue"
         if self.action == "update-all":
             return "Apps updated" if done else "Updating all apps"
         if done:

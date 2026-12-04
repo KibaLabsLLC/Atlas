@@ -132,6 +132,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         updates_box.append(updates_icon)
         updates_box.append(Gtk.Label(label="Updates"))
         self.updates_badge = Gtk.Label(label="0")
+        self.updates_badge.set_valign(Gtk.Align.CENTER)
         self.updates_badge.add_css_class("updates-count")
         self.updates_badge.set_visible(False)
         updates_box.append(self.updates_badge)
@@ -144,7 +145,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         menu_button.set_tooltip_text("Main menu")
         menu = Gio.Menu()
         menu.append("Check for updates", "win.refresh")
-        menu.append("Add Flathub remote", "win.flathub")
+        menu.append("Connect the app catalogue", "win.flathub")
         about_section = Gio.Menu()
         about_section.append("About Atlas", "win.about")
         menu.append_section(None, about_section)
@@ -254,8 +255,10 @@ class AtlasWindow(Adw.ApplicationWindow):
 
         footer = Gtk.Label(label="One click to install, update or remove")
         footer.set_xalign(0)
+        footer.set_wrap(True)
         footer.add_css_class("sidebar-foot")
         footer.set_margin_start(14)
+        footer.set_margin_end(14)
         footer.set_margin_bottom(14)
         sidebar.append(footer)
 
@@ -538,6 +541,7 @@ class AtlasWindow(Adw.ApplicationWindow):
 
     def _count_pill(self, text: str) -> Gtk.Label:
         label = Gtk.Label(label=text)
+        label.set_valign(Gtk.Align.CENTER)
         label.add_css_class("count-pill")
         return label
 
@@ -585,10 +589,10 @@ class AtlasWindow(Adw.ApplicationWindow):
                 app_id=record.app_id,
                 name=record.name,
                 summary="Installed application",
-                developer=record.origin or "Installed app",
+                developer="Installed app",
                 category="utilities",
             )
-        return CatalogApp(app_id, app_id, "Application", "Flathub", "utilities")
+        return CatalogApp(app_id, app_id, "Application", "App store", "utilities")
 
     def _category_chips(self, active: str, include_games: bool = True) -> Gtk.FlowBox:
         flow = Gtk.FlowBox()
@@ -648,11 +652,11 @@ class AtlasWindow(Adw.ApplicationWindow):
             link.connect("clicked", lambda *_args: self.refresh_state())
             card.append(link)
             return card
-        title = Gtk.Label(label="Flathub is not configured")
+        title = Gtk.Label(label="The app catalogue is not connected")
         title.set_xalign(0)
         title.add_css_class("notice-title")
         body = Gtk.Label(
-            label="Atlas installs from Flathub. Add the remote to start installing apps."
+            label="Atlas gets its apps from the catalogue. Connect it to start installing apps."
         )
         body.set_xalign(0)
         body.set_wrap(True)
@@ -660,7 +664,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         texts.append(title)
         texts.append(body)
         card.append(texts)
-        button = pill_button("Add Flathub", "list-add-symbolic", "primary")
+        button = pill_button("Connect catalogue", "list-add-symbolic", "primary")
         button.connect("clicked", lambda *_args: self.confirm_flathub())
         card.append(button)
         return card
@@ -701,7 +705,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         dot = Gtk.Label(label="•")
         dot.add_css_class("hero-dot")
         meta.append(dot)
-        meta.append(Gtk.Label(label="Flathub"))
+        meta.append(Gtk.Label(label="App store"))
         copy.append(meta)
 
         actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
@@ -747,7 +751,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         page.append(
             self._page_header(
                 "Discover",
-                "A curated look at the applications Flathub has to offer.",
+                "A curated look at the apps available for your device.",
                 self._count_pill(f"{len(CATALOG)} apps"),
             )
         )
@@ -842,7 +846,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         page.append(
             self._page_header(
                 "Apps",
-                "Curated applications from the Flathub catalogue.",
+                "Curated applications for KibaOS.",
                 self._count_pill(
                     f"{len(apps)} {'app' if len(apps) == 1 else 'apps'}"
                 ),
@@ -889,7 +893,7 @@ class AtlasWindow(Adw.ApplicationWindow):
                 "Updates",
                 "New versions available for the applications on this device."
                 if self.updates
-                else "Check Flathub for new versions of your applications.",
+                else "Check the store for new versions of your applications.",
                 trailing,
             )
         )
@@ -905,7 +909,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         else:
             empty = self._empty_state(
                 "Everything is up to date",
-                "Atlas checks Flathub for newer versions and lists them here.",
+                "Atlas checks the store for newer versions and lists them here.",
             )
             page.append(empty)
         return self._scroll(page)
@@ -1077,7 +1081,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         chips.add_css_class("detail-chips")
         chips.append(self._meta_chip(category_label(app.category)))
         if meta is not None and meta.verified:
-            chips.append(self._meta_chip("Verified on Flathub", "object-select-symbolic"))
+            chips.append(self._meta_chip("Verified app", "object-select-symbolic"))
         if installed is not None and installed.branch:
             chips.append(self._meta_chip(installed.branch))
         copy.append(chips)
@@ -1134,7 +1138,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             fallback.add_css_class("detail-description")
             about.append(fallback)
             failed = Gtk.Label(
-                label="More details are not available from Flathub right now."
+                label="More details are not available right now."
             )
             failed.set_xalign(0)
             failed.set_wrap(True)
@@ -1145,7 +1149,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             spinner = Gtk.Spinner()
             spinner.start()
             loading.append(spinner)
-            loading.append(Gtk.Label(label="Loading details from Flathub"))
+            loading.append(Gtk.Label(label="Loading details"))
             about.append(loading)
 
         if meta is not None and meta.release_notes:
@@ -1181,7 +1185,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             version_value = meta.version
         detail_rows = [
             ("Version", version_value),
-            ("Source", installed.origin if installed is not None else "Flathub"),
+            ("Source", "App store"),
             ("Application ID", app_id),
             ("License", meta.license if meta is not None else ""),
         ]
@@ -1220,14 +1224,13 @@ class AtlasWindow(Adw.ApplicationWindow):
                 permissions_panel.append(permission_text)
                 side.append(permissions_panel)
 
-        flathub_button = pill_button("View on Flathub", "web-browser-symbolic", "tonal")
-        flathub_button.connect(
-            "clicked",
-            lambda *_args: self.open_uri(
-                meta.homepage if meta is not None else f"https://flathub.org/apps/{app_id}"
-            ),
-        )
-        side.append(flathub_button)
+        website = meta.homepage if meta is not None else ""
+        if website and "flathub.org" not in website:
+            website_button = pill_button("View website", "web-browser-symbolic", "tonal")
+            website_button.connect(
+                "clicked", lambda *_args, uri=website: self.open_uri(uri)
+            )
+            side.append(website_button)
         columns.append(side)
         page.append(columns)
         return self._scroll(page)
@@ -1313,7 +1316,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         dialog = Adw.MessageDialog.new(
             self,
             f"Install {app.name}?",
-            f"{app.name} will be downloaded from Flathub and installed for {scope}.\n\nApps stay separate from your files and can be removed at any time.",
+            f"{app.name} will be installed for {scope}.\n\nApps stay separate from your files and can be removed at any time.",
         )
         dialog.add_response("cancel", "Cancel")
         dialog.add_response("install", "Install")
@@ -1354,11 +1357,11 @@ class AtlasWindow(Adw.ApplicationWindow):
             return
         dialog = Adw.MessageDialog.new(
             self,
-            "Add Flathub?",
-            "Flathub is the catalogue Atlas uses for apps. Atlas will connect it for your account.",
+            "Connect the app catalogue?",
+            "The catalogue is where Atlas gets its apps. Connecting it lets you install and update apps for your account.",
         )
         dialog.add_response("cancel", "Cancel")
-        dialog.add_response("add", "Add Flathub")
+        dialog.add_response("add", "Connect")
         dialog.set_response_appearance("add", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("add")
         dialog.set_close_response("cancel")
@@ -1393,7 +1396,7 @@ class AtlasWindow(Adw.ApplicationWindow):
                 icon_id = None
             elif action == "flathub":
                 task = self.backend.add_flathub_task()
-                subject = "Flathub"
+                subject = "the app catalogue"
                 icon_id = None
             else:
                 raise FlatpakError(f"Unknown action: {action}")
@@ -1428,7 +1431,7 @@ class AtlasWindow(Adw.ApplicationWindow):
                 "update": f"{name} updated",
                 "remove": f"{name} removed",
                 "update-all": "Updates installed",
-                "flathub": "Flathub remote added",
+                "flathub": "App catalogue connected",
             }
             self.toast(messages.get(action, "Done"))
         self.refresh_state()
@@ -1454,7 +1457,7 @@ class AtlasWindow(Adw.ApplicationWindow):
             application_icon=APP_ID,
             developer_name="Atlas",
             version=__version__,
-            comments="The app store for KibaOS. Atlas installs, updates and removes applications and reads details from Flathub.",
+            comments="The app store for KibaOS. Atlas installs, updates and removes applications.",
             website="https://github.com/KibaLabsLLC/Atlas",
             license_type=Gtk.License.GPL_3_0,
         )

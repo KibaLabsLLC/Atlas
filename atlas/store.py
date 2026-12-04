@@ -275,7 +275,7 @@ class Flatpak:
         scope = self._flathub_scope()
         if scope is None:
             raise FlatpakError(
-                "The Flathub remote is not configured. Add it from the Atlas menu."
+                "The app catalogue is not connected. Connect it from the Atlas menu."
             )
         return FlatpakTask(
             self.command(
