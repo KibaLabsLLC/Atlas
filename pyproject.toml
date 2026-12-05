@@ -3,7 +3,13 @@ name = "atlas-flatpak-store"
 version = "1.0.0"
 description = "A modern GTK Flatpak app store for Linux"
 requires-python = ">=3.10"
-license = { text = "GPL-3.0-or-later" }
+license = "GPL-3.0-or-later"
+
+[tool.setuptools]
+packages = ["atlas"]
+
+[tool.setuptools.package-data]
+atlas = ["style.css"]
 
 [tool.ruff]
 line-length = 100

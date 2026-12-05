@@ -865,7 +865,7 @@ class AtlasWindow(Adw.ApplicationWindow):
         page.append(
             self._page_header(
                 "Games",
-                "Games and launchers that install with their own runtimes.",
+                "Curated games for KibaOS.",
                 self._count_pill(f"{len(apps)} games"),
             )
         )
@@ -1082,8 +1082,8 @@ class AtlasWindow(Adw.ApplicationWindow):
         chips.append(self._meta_chip(category_label(app.category)))
         if meta is not None and meta.verified:
             chips.append(self._meta_chip("Verified app", "object-select-symbolic"))
-        if installed is not None and installed.branch:
-            chips.append(self._meta_chip(installed.branch))
+        if installed is not None:
+            chips.append(self._meta_chip("Installed"))
         copy.append(chips)
         header.append(copy)
 
